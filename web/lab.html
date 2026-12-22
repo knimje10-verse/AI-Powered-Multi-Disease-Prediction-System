@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Screening Worksheet — Krupali Nimje</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e9ecee;
+      color: #16202a;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13.5px;
+    }
+    .sheet {
+      max-width: 1180px;
+      margin: 24px auto 72px;
+      background: #ffffff;
+      border: 1px solid #b9c4cc;
+      padding: 28px 34px;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #1e3a5f;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1e3a5f;
+      margin-bottom: 3px;
+    }
+    .doc-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #10243d;
+    }
+    .doc-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: #4a5968;
+      text-align: right;
+      line-height: 1.5;
+    }
+    .notice {
+      background: #f5f7f9;
+      border: 1px solid #cfd8df;
+      border-left: 3px solid #1e3a5f;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #364554;
+      margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #f2f5f8;
+      border: 1px solid #cfd8df;
+      margin-bottom: 18px;
+    }
+    .toolbar label { font-weight: 600; font-size: 12.5px; color: #1e3a5f; margin-right: 6px; }
+    select, input[type="number"] {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      padding: 5px 8px;
+      border: 1px solid #aebbc6;
+      background: #fff;
+      color: #16202a;
+      border-radius: 2px;
+    }
+    input[type="number"] { width: 104px; text-align: right; }
+    .btn {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid #1e3a5f;
+      background: #fff;
+      color: #1e3a5f;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .btn:hover { background: #edf2f6; }
+    .btn-solid { background: #1e3a5f; color: #fff; }
+    .btn-solid:hover { background: #152b47; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1e3a5f;
+      border-bottom: 1px solid #1e3a5f;
+      padding-bottom: 5px;
+      margin: 0 0 0 0;
+    }
+    table.lab {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+    table.lab th {
+      text-align: left;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: #546575;
+      background: #f5f7f9;
+      padding: 7px 8px;
+      border-bottom: 1px solid #b9c4cc;
+    }
+    table.lab td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e1e6ea;
+      vertical-align: middle;
+    }
+    table.lab tr:hover td { background: #fafcfd; }
+    .ref {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #5c6d7d;
+    }
+    .flag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .flag-ok { color: #1b6b46; background: #e6f4ec; }
+    .flag-warn { color: #8c5a00; background: #fdf3dc; }
+    .flag-high { color: #a11d24; background: #fbe8e9; }
+    .flag-na { color: #6c7a88; background: #f1f3f5; }
+    .memo {
+      border: 1px solid #b9c4cc;
+      background: #fafbfc;
+      padding: 16px 18px;
+    }
+    .memo-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dotted #cbd4dc;
+      font-size: 12.5px;
+    }
+    .memo-row strong { font-family: 'IBM Plex Mono', monospace; }
+    .memo-verdict {
+      margin: 14px 0;
+      padding: 12px;
+      border: 1px solid #aebbc6;
+      background: #fff;
+    }
+    .memo-verdict.low { border-left: 4px solid #1b6b46; }
+    .memo-verdict.medium { border-left: 4px solid #b87a00; }
+    .memo-verdict.high { border-left: 4px solid #a11d24; }
+    .verdict-head { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; margin-bottom: 4px; }
+    .verdict-pct { font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 500; }
+    .verdict-label { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .sig {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid #cfd8df;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #546575;
+    }
+    .err { color: #a11d24; font-size: 12px; margin-top: 8px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .sheet { margin: 0; border: none; padding: 16px; } }
+    @media print { .toolbar, .btn { display: none !important; } body { background: #fff; } .sheet { border: none; margin: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="doc-header">
+      <div>
+        <div class="doc-kicker">Form ML-06 · Screening Worksheet</div>
+        <h1 class="doc-title">Multi-Disease Clinical Lab Sheet</h1>
+      </div>
+      <div class="doc-meta">
+        AUTHOR: KRUPALI NIMJE<br />
+        DATE: <span id="today"></span><br />
+        BACKEND: FASTAPI / LOCAL
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>NOTICE:</strong> Educational machine learning screening worksheet — <strong>not medical advice</strong> and not intended for clinical diagnosis. Normal ranges shown are general adult reference guides for display only.
+    </div>
+
+    <div class="toolbar">
+      <div>
+        <label for="diseaseSelect">PANEL:</label>
+        <select id="diseaseSelect"></select>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn" id="btnLow" type="button">Load Healthy Median</button>
+        <button class="btn" id="btnHigh" type="button">Load Higher-Risk Median</button>
+        <button class="btn" id="btnReset" type="button">Reset</button>
+        <button class="btn" type="button" onclick="window.print()">Print Memo</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="panel-title">Patient Observations &amp; Reference Ranges</div>
+        <table class="lab">
+          <thead>
+            <tr>
+              <th>Measurement</th>
+              <th>Value</th>
+              <th>Reference Range</th>
+              <th>Flag</th>
+            </tr>
+          </thead>
+          <tbody id="labRows"></tbody>
+        </table>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn btn-solid" id="btnRun" type="button">Compute Screening Score</button>
+          <span id="runErr" class="err"></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title">Diagnostic Screening Memo</div>
+        <div class="memo">
+          <div class="memo-row"><span>Selected Panel</span><strong id="mPanel">—</strong></div>
+          <div class="memo-row"><span>Estimator</span><strong id="mModel">—</strong></div>
+          <div class="memo-row"><span>5-Fold CV Recall</span><strong id="mCv">—</strong></div>
+          <div class="memo-row"><span>Test ROC-AUC</span><strong id="mAuc">—</strong></div>
+          <div class="memo-row"><span>Missed (Test FN)</span><strong id="mFn">—</strong></div>
+          <div class="memo-row"><span>Out-of-Range Flags</span><strong id="mFlags">0</strong></div>
+
+          <div class="memo-verdict" id="verdictBox">
+            <div class="verdict-head" id="vHead">Awaiting Calculation</div>
+            <div class="verdict-pct" id="vPct">—</div>
+            <div class="verdict-label" id="vLabel">Click “Compute Screening Score”</div>
+            <p id="vMsg" style="font-size:12px;color:#4a5968;margin:6px 0 0;"></p>
+          </div>
+
+          <div id="driverBlock" style="font-size:12px;margin-top:10px;"></div>
+
+          <div class="sig">
+            Prepared by: Krupali Nimje · Educational ML Model<br />
+            Verification required by a licensed clinician.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // General adult reference guides for visual lab flagging only
+    const REFS = {
+      age: [18, 65, "18–65 yrs"], Age: [18, 65, "18–65 yrs"],
+      trestbps: [90, 120, "90–120 mm Hg"], bp: [60, 85, "60–85 mm Hg"], BloodPressure: [60, 80, "60–80 mm Hg"],
+      chol: [125, 199, "< 200 mg/dL"],
+      thalach: [120, 185, "120–185 bpm"],
+      oldpeak: [0, 1.0, "0.0–1.0 mm"],
+      Glucose: [70, 99, "70–99 mg/dL"], bgr: [70, 140, "70–140 mg/dL"], avg_glucose_level: [70, 100, "70–100 mg/dL"],
+      Insulin: [16, 166, "16–166 uU/mL"],
+      BMI: [18.5, 24.9, "18.5–24.9"], bmi: [18.5, 24.9, "18.5–24.9"],
+      sg: [1.015, 1.025, "1.015–1.025"], al: [0, 0, "0"], su: [0, 0, "0"],
+      bu: [7, 20, "7–20 mg/dL"], sc: [0.6, 1.3, "0.6–1.3 mg/dL"],
+      sod: [135, 145, "135–145 mEq/L"], pot: [3.5, 5.1, "3.5–5.1 mEq/L"],
+      hemo: [12.0, 17.5, "12.0–17.5 g/dL"], pcv: [36, 50, "36–50 %"],
+      wc: [4500, 11000, "4,500–11,000"], rc: [4.2, 5.9, "4.2–5.9 M/uL"],
+      Total_Bilirubin: [0.1, 1.2, "0.1–1.2 mg/dL"], Direct_Bilirubin: [0, 0.3, "0–0.3 mg/dL"],
+      Alkaline_Phosphotase: [44, 147, "44–147 IU/L"],
+      Alamine_Aminotransferase: [7, 56, "7–56 IU/L"], Aspartate_Aminotransferase: [10, 40, "10–40 IU/L"],
+      Total_Protiens: [6.0, 8.3, "6.0–8.3 g/dL"], Albumin: [3.4, 5.4, "3.4–5.4 g/dL"],
+      Albumin_and_Globulin_Ratio: [1.0, 2.5, "1.0–2.5"],
+    };
+
+    let diseases = {}, metrics = null, cur = "heart", vals = {}, samples = {};
+    document.getElementById("today").textContent = new Date().toISOString().slice(0, 10);
+
+    function flagFor(col, val, spec) {
+      if (spec.type === "category") {
+        const good = ["normal", "notpresent", "no", "good", "No", "never smoked"];
+        if (["gender", "Gender", "work_type", "Residence_type", "ever_married"].includes(col)) return ["flag-na", "INFO"];
+        return good.includes(val) ? ["flag-ok", "NORMAL"] : ["flag-warn", "NOTE"];
+      }
+      if (["sex", "fbs", "exang", "hypertension", "heart_disease"].includes(col)) {
+        if (col === "sex") return ["flag-na", "INFO"];
+        return Number(val) === 0 ? ["flag-ok", "NORMAL"] : ["flag-high", "FLAG"];
+      }
+      const ref = REFS[col];
+      if (!ref) return ["flag-na", "—"];
+      const n = Number(val);
+      if (n < ref[0]) return ["flag-warn", "LOW"];
+      if (n > ref[1]) return ["flag-high", "HIGH"];
+      return ["flag-ok", "NORMAL"];
+    }
+
+    function updateFlagsCount() {
+      const count = document.querySelectorAll("#labRows .flag-high, #labRows .flag-warn").length;
+      document.getElementById("mFlags").textContent = String(count);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("labRows");
+      tbody.innerHTML = "";
+      const fields = diseases[cur].fields;
+      Object.entries(fields).forEach(([col, spec]) => {
+        const tr = document.createElement("tr");
+        const refTxt = REFS[col] ? REFS[col][2] : (spec.type === "category" ? spec.options.join(" / ") : `${spec.min}–${spec.max}`);
+        const [fCls, fTxt] = flagFor(col, vals[cur][col], spec);
+
+        let control;
+        if (spec.type === "category") {
+          control = document.createElement("select");
+          spec.options.forEach((o) => {
+            const opt = document.createElement("option");
+            opt.value = o; opt.textContent = o;
+            if (vals[cur][col] === o) opt.selected = true;
+            control.append(opt);
+          });
+          control.onchange = () => {
+            vals[cur][col] = control.value;
+            const [c, t] = flagFor(col, control.value, spec);
+            flagSpan.className = "flag " + c; flagSpan.textContent = t;
+            updateFlagsCount();
+          };
+        } else {
+          control = document.createElement("input");
+          control.type = "number";
+          control.min = spec.min; control.max = spec.max;
+          control.step = spec.type === "int" ? 1 : "any";
+          control.value = vals[cur][col];
+          control.oninput = () => {
+            vals[cur][col] = spec.type === "int" ? Math.round(Number(control.value)) : Number(control.value);
+            const [c, t] = flagFor(col, vals[cur][col], spec);
+            flagSpan.className = "flag " + c; flagSpan.textContent = t;
+            updateFlagsCount();
+          };
+        }
+
+        const flagSpan = document.createElement("span");
+        flagSpan.className = "flag " + fCls;
+        flagSpan.textContent = fTxt;
+
+        const td1 = document.createElement("td"); td1.textContent = spec.label;
+        const td2 = document.createElement("td"); td2.append(control);
+        const td3 = document.createElement("td"); td3.className = "ref"; td3.textContent = refTxt;
+        const td4 = document.createElement("td"); td4.append(flagSpan);
+        tr.append(td1, td2, td3, td4);
+        tbody.append(tr);
+      });
+      updateFlagsCount();
+    }
+
+    function selectDisease(key) {
+      cur = key;
+      if (!vals[key]) {
+        vals[key] = {};
+        Object.entries(diseases[key].fields).forEach(([k, s]) => vals[key][k] = s.default);
+      }
+      const rec = metrics?.diseases?.[key];
+      document.getElementById("mPanel").textContent = diseases[key].display_name;
+      if (rec) {
+        document.getElementById("mModel").textContent = rec.best_model;
+        document.getElementById("mCv").textContent = rec.selected_metrics.cv_recall_mean.toFixed(4);
+        document.getElementById("mAuc").textContent = rec.selected_metrics.test_roc_auc.toFixed(4);
+        document.getElementById("mFn").textContent = `${rec.selected_metrics.false_negatives}/${rec.test_positive_count}`;
+      }
+      document.getElementById("verdictBox").className = "memo-verdict";
+      document.getElementById("vHead").textContent = "Awaiting Calculation";
+      document.getElementById("vPct").textContent = "—";
+      document.getElementById("vLabel").textContent = "Click “Compute Screening Score”";
+      document.getElementById("vMsg").textContent = "";
+      document.getElementById("driverBlock").innerHTML = "";
+      document.getElementById("runErr").textContent = "";
+      renderTable();
+    }
+
+    async function loadSample(type) {
+      if (!samples[cur]) {
+        const r = await fetch(`/samples/${cur}`);
+        if (r.ok) samples[cur] = await r.json();
+      }
+      if (samples[cur]?.profiles?.[type]) {
+        vals[cur] = { ...samples[cur].profiles[type] };
+        renderTable();
+      }
+    }
+
+    async function runPredict() {
+      const err = document.getElementById("runErr");
+      err.textContent = "";
+      const r = await fetch(`/predict/${cur}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(vals[cur]),
+      });
+      const body = await r.json();
+      if (!r.ok) {
+        err.textContent = body?.detail?.error || "Invalid input value — check bounds.";
+        return;
+      }
+      const box = document.getElementById("verdictBox");
+      box.className = "memo-verdict " + body.risk_level;
+      document.getElementById("vHead").textContent = `Risk Classification: ${body.risk_level}`;
+      document.getElementById("vPct").textContent = `${body.probability_percent.toFixed(1)}%`;
+      document.getElementById("vLabel").textContent = body.label;
+      document.getElementById("vMsg").textContent = body.risk_message;
+
+      if (body.drivers?.items?.length) {
+        const rows = body.drivers.items.map((x) => `<div class="memo-row"><span class="ref">${x.feature}</span><strong>${x.value.toFixed(3)}</strong></div>`).join("");
+        document.getElementById("driverBlock").innerHTML = `<div class="panel-title" style="margin-bottom:4px;">Top Model Drivers</div>${rows}`;
+      }
+    }
+
+    (async () => {
+      const [dRes, mRes] = await Promise.all([fetch("/diseases"), fetch("/metrics")]);
+      diseases = (await dRes.json()).diseases;
+      if (mRes.ok) metrics = await mRes.json();
+      const sel = document.getElementById("diseaseSelect");
+      Object.entries(diseases).forEach(([k, info]) => {
+        const o = document.createElement("option");
+        o.value = k; o.textContent = info.display_name;
+        sel.append(o);
+      });
+      sel.onchange = () => selectDisease(sel.value);
+      document.getElementById("btnLow").onclick = () => loadSample("healthy");
+      document.getElementById("btnHigh").onclick = () => loadSample("disease");
+      document.getElementById("btnReset").onclick = () => {
+        vals[cur] = {};
+        Object.entries(diseases[cur].fields).forEach(([k, s]) => vals[cur][k] = s.default);
+        renderTable();
+      };
+      document.getElementById("btnRun").onclick = runPredict;
+      selectDisease("heart");
+    })();
+  </script>
+  <script src="/static/switcher.js"></script>
+</body>
+</html>

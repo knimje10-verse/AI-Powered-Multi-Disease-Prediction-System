@@ -1,0 +1,799 @@
+{
+  "generated_at": "2026-12-22T09:04:45.625274+00:00",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "cv_folds": 5,
+  "primary_metric": "recall",
+  "note": "For ALL six diseases, label 1 = disease and label 0 = no disease (heart and breast_cancer labels were flipped in src/data.py).",
+  "diseases": {
+    "heart": {
+      "display_name": "Heart Disease",
+      "dataset_source": "Heart Disease CSV (Cleveland-style clinical features; labels flipped in code so 1 = heart disease)",
+      "rows": 303,
+      "features": 13,
+      "positive_count": 138,
+      "negative_count": 165,
+      "positive_rate": 0.4554,
+      "train_rows": 242,
+      "test_rows": 61,
+      "test_positive_count": 28,
+      "best_model": "Random Forest",
+      "selected_metrics": {
+        "cv_recall_mean": 0.7727,
+        "cv_recall_std": 0.0643,
+        "cv_recall_folds": [
+          0.8636,
+          0.7727,
+          0.6818,
+          0.8182,
+          0.7273
+        ],
+        "test_recall": 0.75,
+        "test_precision": 0.875,
+        "test_f1": 0.8077,
+        "test_roc_auc": 0.921,
+        "confusion_matrix": [
+          [
+            30,
+            3
+          ],
+          [
+            7,
+            21
+          ]
+        ],
+        "false_negatives": 7,
+        "false_positives": 3,
+        "true_negatives": 30,
+        "true_positives": 21
+      },
+      "all_candidates": {
+        "Logistic Regression": {
+          "cv_recall_mean": 0.7636,
+          "cv_recall_std": 0.0881,
+          "cv_recall_folds": [
+            0.9091,
+            0.8182,
+            0.6818,
+            0.7273,
+            0.6818
+          ],
+          "test_recall": 0.8214,
+          "test_precision": 0.8519,
+          "test_f1": 0.8364,
+          "test_roc_auc": 0.9242,
+          "confusion_matrix": [
+            [
+              29,
+              4
+            ],
+            [
+              5,
+              23
+            ]
+          ],
+          "false_negatives": 5,
+          "false_positives": 4,
+          "true_negatives": 29,
+          "true_positives": 23
+        },
+        "Random Forest": {
+          "cv_recall_mean": 0.7727,
+          "cv_recall_std": 0.0643,
+          "cv_recall_folds": [
+            0.8636,
+            0.7727,
+            0.6818,
+            0.8182,
+            0.7273
+          ],
+          "test_recall": 0.75,
+          "test_precision": 0.875,
+          "test_f1": 0.8077,
+          "test_roc_auc": 0.921,
+          "confusion_matrix": [
+            [
+              30,
+              3
+            ],
+            [
+              7,
+              21
+            ]
+          ],
+          "false_negatives": 7,
+          "false_positives": 3,
+          "true_negatives": 30,
+          "true_positives": 21
+        }
+      }
+    },
+    "diabetes": {
+      "display_name": "Diabetes",
+      "dataset_source": "Pima Indians Diabetes CSV (zeros in 5 clinical fields treated as missing)",
+      "rows": 768,
+      "features": 8,
+      "positive_count": 268,
+      "negative_count": 500,
+      "positive_rate": 0.349,
+      "train_rows": 614,
+      "test_rows": 154,
+      "test_positive_count": 54,
+      "best_model": "Random Forest (balanced)",
+      "selected_metrics": {
+        "cv_recall_mean": 0.7055,
+        "cv_recall_std": 0.0602,
+        "cv_recall_folds": [
+          0.6977,
+          0.814,
+          0.6279,
+          0.6977,
+          0.6905
+        ],
+        "test_recall": 0.6852,
+        "test_precision": 0.6167,
+        "test_f1": 0.6491,
+        "test_roc_auc": 0.8263,
+        "confusion_matrix": [
+          [
+            77,
+            23
+          ],
+          [
+            17,
+            37
+          ]
+        ],
+        "false_negatives": 17,
+        "false_positives": 23,
+        "true_negatives": 77,
+        "true_positives": 37
+      },
+      "all_candidates": {
+        "Logistic Regression (balanced)": {
+          "cv_recall_mean": 0.7011,
+          "cv_recall_std": 0.0327,
+          "cv_recall_folds": [
+            0.7209,
+            0.7209,
+            0.6512,
+            0.6744,
+            0.7381
+          ],
+          "test_recall": 0.7037,
+          "test_precision": 0.6032,
+          "test_f1": 0.6496,
+          "test_roc_auc": 0.8126,
+          "confusion_matrix": [
+            [
+              75,
+              25
+            ],
+            [
+              16,
+              38
+            ]
+          ],
+          "false_negatives": 16,
+          "false_positives": 25,
+          "true_negatives": 75,
+          "true_positives": 38
+        },
+        "Random Forest (balanced)": {
+          "cv_recall_mean": 0.7055,
+          "cv_recall_std": 0.0602,
+          "cv_recall_folds": [
+            0.6977,
+            0.814,
+            0.6279,
+            0.6977,
+            0.6905
+          ],
+          "test_recall": 0.6852,
+          "test_precision": 0.6167,
+          "test_f1": 0.6491,
+          "test_roc_auc": 0.8263,
+          "confusion_matrix": [
+            [
+              77,
+              23
+            ],
+            [
+              17,
+              37
+            ]
+          ],
+          "false_negatives": 17,
+          "false_positives": 23,
+          "true_negatives": 77,
+          "true_positives": 37
+        },
+        "Logistic Regression (SMOTE)": {
+          "cv_recall_mean": 0.6823,
+          "cv_recall_std": 0.0273,
+          "cv_recall_folds": [
+            0.6977,
+            0.7209,
+            0.6512,
+            0.6512,
+            0.6905
+          ],
+          "test_recall": 0.6481,
+          "test_precision": 0.5738,
+          "test_f1": 0.6087,
+          "test_roc_auc": 0.8113,
+          "confusion_matrix": [
+            [
+              74,
+              26
+            ],
+            [
+              19,
+              35
+            ]
+          ],
+          "false_negatives": 19,
+          "false_positives": 26,
+          "true_negatives": 74,
+          "true_positives": 35
+        },
+        "Random Forest (SMOTE)": {
+          "cv_recall_mean": 0.6916,
+          "cv_recall_std": 0.0631,
+          "cv_recall_folds": [
+            0.6512,
+            0.814,
+            0.6512,
+            0.6512,
+            0.6905
+          ],
+          "test_recall": 0.6667,
+          "test_precision": 0.6316,
+          "test_f1": 0.6486,
+          "test_roc_auc": 0.8221,
+          "confusion_matrix": [
+            [
+              79,
+              21
+            ],
+            [
+              18,
+              36
+            ]
+          ],
+          "false_negatives": 18,
+          "false_positives": 21,
+          "true_negatives": 79,
+          "true_positives": 36
+        }
+      }
+    },
+    "kidney": {
+      "display_name": "Chronic Kidney Disease",
+      "dataset_source": "Chronic Kidney Disease CSV (id dropped, whitespace/'?' cleaned, 1 = ckd)",
+      "rows": 400,
+      "features": 24,
+      "positive_count": 250,
+      "negative_count": 150,
+      "positive_rate": 0.625,
+      "train_rows": 320,
+      "test_rows": 80,
+      "test_positive_count": 50,
+      "best_model": "Random Forest",
+      "selected_metrics": {
+        "cv_recall_mean": 0.995,
+        "cv_recall_std": 0.01,
+        "cv_recall_folds": [
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "test_recall": 1.0,
+        "test_precision": 1.0,
+        "test_f1": 1.0,
+        "test_roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 0,
+        "true_negatives": 30,
+        "true_positives": 50
+      },
+      "all_candidates": {
+        "Logistic Regression": {
+          "cv_recall_mean": 0.99,
+          "cv_recall_std": 0.0122,
+          "cv_recall_folds": [
+            1.0,
+            0.975,
+            0.975,
+            1.0,
+            1.0
+          ],
+          "test_recall": 0.98,
+          "test_precision": 1.0,
+          "test_f1": 0.9899,
+          "test_roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ],
+          "false_negatives": 1,
+          "false_positives": 0,
+          "true_negatives": 30,
+          "true_positives": 49
+        },
+        "Random Forest": {
+          "cv_recall_mean": 0.995,
+          "cv_recall_std": 0.01,
+          "cv_recall_folds": [
+            0.975,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "test_recall": 1.0,
+          "test_precision": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "false_negatives": 0,
+          "false_positives": 0,
+          "true_negatives": 30,
+          "true_positives": 50
+        }
+      }
+    },
+    "stroke": {
+      "display_name": "Stroke Risk",
+      "dataset_source": "Stroke Prediction CSV (id dropped; severely imbalanced at ~4.9% positive)",
+      "rows": 5110,
+      "features": 10,
+      "positive_count": 249,
+      "negative_count": 4861,
+      "positive_rate": 0.0487,
+      "train_rows": 4088,
+      "test_rows": 1022,
+      "test_positive_count": 50,
+      "best_model": "Logistic Regression (balanced)",
+      "selected_metrics": {
+        "cv_recall_mean": 0.799,
+        "cv_recall_std": 0.0525,
+        "cv_recall_folds": [
+          0.75,
+          0.775,
+          0.775,
+          0.7949,
+          0.9
+        ],
+        "test_recall": 0.8,
+        "test_precision": 0.1379,
+        "test_f1": 0.2353,
+        "test_roc_auc": 0.8437,
+        "confusion_matrix": [
+          [
+            722,
+            250
+          ],
+          [
+            10,
+            40
+          ]
+        ],
+        "false_negatives": 10,
+        "false_positives": 250,
+        "true_negatives": 722,
+        "true_positives": 40
+      },
+      "all_candidates": {
+        "Logistic Regression (balanced)": {
+          "cv_recall_mean": 0.799,
+          "cv_recall_std": 0.0525,
+          "cv_recall_folds": [
+            0.75,
+            0.775,
+            0.775,
+            0.7949,
+            0.9
+          ],
+          "test_recall": 0.8,
+          "test_precision": 0.1379,
+          "test_f1": 0.2353,
+          "test_roc_auc": 0.8437,
+          "confusion_matrix": [
+            [
+              722,
+              250
+            ],
+            [
+              10,
+              40
+            ]
+          ],
+          "false_negatives": 10,
+          "false_positives": 250,
+          "true_negatives": 722,
+          "true_positives": 40
+        },
+        "Random Forest (balanced)": {
+          "cv_recall_mean": 0.0706,
+          "cv_recall_std": 0.0342,
+          "cv_recall_folds": [
+            0.075,
+            0.025,
+            0.05,
+            0.1282,
+            0.075
+          ],
+          "test_recall": 0.12,
+          "test_precision": 0.2143,
+          "test_f1": 0.1538,
+          "test_roc_auc": 0.7761,
+          "confusion_matrix": [
+            [
+              950,
+              22
+            ],
+            [
+              44,
+              6
+            ]
+          ],
+          "false_negatives": 44,
+          "false_positives": 22,
+          "true_negatives": 950,
+          "true_positives": 6
+        },
+        "Logistic Regression (SMOTE)": {
+          "cv_recall_mean": 0.7838,
+          "cv_recall_std": 0.0586,
+          "cv_recall_folds": [
+            0.75,
+            0.75,
+            0.75,
+            0.7692,
+            0.9
+          ],
+          "test_recall": 0.8,
+          "test_precision": 0.1408,
+          "test_f1": 0.2395,
+          "test_roc_auc": 0.845,
+          "confusion_matrix": [
+            [
+              728,
+              244
+            ],
+            [
+              10,
+              40
+            ]
+          ],
+          "false_negatives": 10,
+          "false_positives": 244,
+          "true_negatives": 728,
+          "true_positives": 40
+        },
+        "Random Forest (SMOTE)": {
+          "cv_recall_mean": 0.0153,
+          "cv_recall_std": 0.0205,
+          "cv_recall_folds": [
+            0.0,
+            0.025,
+            0.0,
+            0.0513,
+            0.0
+          ],
+          "test_recall": 0.06,
+          "test_precision": 0.2727,
+          "test_f1": 0.0984,
+          "test_roc_auc": 0.7652,
+          "confusion_matrix": [
+            [
+              964,
+              8
+            ],
+            [
+              47,
+              3
+            ]
+          ],
+          "false_negatives": 47,
+          "false_positives": 8,
+          "true_negatives": 964,
+          "true_positives": 3
+        }
+      }
+    },
+    "liver": {
+      "display_name": "Liver Disease",
+      "dataset_source": "Indian Liver Patient Dataset CSV (Dataset 1 = disease, 2 = healthy mapped to 1/0)",
+      "rows": 583,
+      "features": 10,
+      "positive_count": 416,
+      "negative_count": 167,
+      "positive_rate": 0.7136,
+      "train_rows": 466,
+      "test_rows": 117,
+      "test_positive_count": 83,
+      "best_model": "Random Forest (SMOTE)",
+      "selected_metrics": {
+        "cv_recall_mean": 0.8049,
+        "cv_recall_std": 0.0421,
+        "cv_recall_folds": [
+          0.806,
+          0.7463,
+          0.8358,
+          0.8636,
+          0.7727
+        ],
+        "test_recall": 0.8795,
+        "test_precision": 0.7849,
+        "test_f1": 0.8295,
+        "test_roc_auc": 0.7713,
+        "confusion_matrix": [
+          [
+            14,
+            20
+          ],
+          [
+            10,
+            73
+          ]
+        ],
+        "false_negatives": 10,
+        "false_positives": 20,
+        "true_negatives": 14,
+        "true_positives": 73
+      },
+      "all_candidates": {
+        "Logistic Regression (balanced)": {
+          "cv_recall_mean": 0.5615,
+          "cv_recall_std": 0.0228,
+          "cv_recall_folds": [
+            0.5522,
+            0.5522,
+            0.597,
+            0.5758,
+            0.5303
+          ],
+          "test_recall": 0.6867,
+          "test_precision": 0.9194,
+          "test_f1": 0.7862,
+          "test_roc_auc": 0.8306,
+          "confusion_matrix": [
+            [
+              29,
+              5
+            ],
+            [
+              26,
+              57
+            ]
+          ],
+          "false_negatives": 26,
+          "false_positives": 5,
+          "true_negatives": 29,
+          "true_positives": 57
+        },
+        "Random Forest (balanced)": {
+          "cv_recall_mean": 0.7299,
+          "cv_recall_std": 0.0701,
+          "cv_recall_folds": [
+            0.7164,
+            0.6567,
+            0.7612,
+            0.8485,
+            0.6667
+          ],
+          "test_recall": 0.8434,
+          "test_precision": 0.7865,
+          "test_f1": 0.814,
+          "test_roc_auc": 0.7645,
+          "confusion_matrix": [
+            [
+              15,
+              19
+            ],
+            [
+              13,
+              70
+            ]
+          ],
+          "false_negatives": 13,
+          "false_positives": 19,
+          "true_negatives": 15,
+          "true_positives": 70
+        },
+        "Logistic Regression (SMOTE)": {
+          "cv_recall_mean": 0.5674,
+          "cv_recall_std": 0.0434,
+          "cv_recall_folds": [
+            0.5373,
+            0.5821,
+            0.6418,
+            0.5606,
+            0.5152
+          ],
+          "test_recall": 0.6506,
+          "test_precision": 0.931,
+          "test_f1": 0.766,
+          "test_roc_auc": 0.8359,
+          "confusion_matrix": [
+            [
+              30,
+              4
+            ],
+            [
+              29,
+              54
+            ]
+          ],
+          "false_negatives": 29,
+          "false_positives": 4,
+          "true_negatives": 30,
+          "true_positives": 54
+        },
+        "Random Forest (SMOTE)": {
+          "cv_recall_mean": 0.8049,
+          "cv_recall_std": 0.0421,
+          "cv_recall_folds": [
+            0.806,
+            0.7463,
+            0.8358,
+            0.8636,
+            0.7727
+          ],
+          "test_recall": 0.8795,
+          "test_precision": 0.7849,
+          "test_f1": 0.8295,
+          "test_roc_auc": 0.7713,
+          "confusion_matrix": [
+            [
+              14,
+              20
+            ],
+            [
+              10,
+              73
+            ]
+          ],
+          "false_negatives": 10,
+          "false_positives": 20,
+          "true_negatives": 14,
+          "true_positives": 73
+        }
+      }
+    },
+    "breast_cancer": {
+      "display_name": "Breast Cancer",
+      "dataset_source": "scikit-learn load_breast_cancer (Wisconsin Diagnostic; flipped so 1 = malignant)",
+      "rows": 569,
+      "features": 30,
+      "positive_count": 212,
+      "negative_count": 357,
+      "positive_rate": 0.3726,
+      "train_rows": 455,
+      "test_rows": 114,
+      "test_positive_count": 42,
+      "best_model": "Logistic Regression",
+      "selected_metrics": {
+        "cv_recall_mean": 0.9471,
+        "cv_recall_std": 0.0432,
+        "cv_recall_folds": [
+          0.9118,
+          1.0,
+          0.8824,
+          0.9706,
+          0.9706
+        ],
+        "test_recall": 0.9286,
+        "test_precision": 0.975,
+        "test_f1": 0.9512,
+        "test_roc_auc": 0.996,
+        "confusion_matrix": [
+          [
+            71,
+            1
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "false_negatives": 3,
+        "false_positives": 1,
+        "true_negatives": 71,
+        "true_positives": 39
+      },
+      "all_candidates": {
+        "Logistic Regression": {
+          "cv_recall_mean": 0.9471,
+          "cv_recall_std": 0.0432,
+          "cv_recall_folds": [
+            0.9118,
+            1.0,
+            0.8824,
+            0.9706,
+            0.9706
+          ],
+          "test_recall": 0.9286,
+          "test_precision": 0.975,
+          "test_f1": 0.9512,
+          "test_roc_auc": 0.996,
+          "confusion_matrix": [
+            [
+              71,
+              1
+            ],
+            [
+              3,
+              39
+            ]
+          ],
+          "false_negatives": 3,
+          "false_positives": 1,
+          "true_negatives": 71,
+          "true_positives": 39
+        },
+        "Random Forest": {
+          "cv_recall_mean": 0.9353,
+          "cv_recall_std": 0.0506,
+          "cv_recall_folds": [
+            1.0,
+            0.9706,
+            0.8529,
+            0.9412,
+            0.9118
+          ],
+          "test_recall": 0.9048,
+          "test_precision": 1.0,
+          "test_f1": 0.95,
+          "test_roc_auc": 0.9942,
+          "confusion_matrix": [
+            [
+              72,
+              0
+            ],
+            [
+              4,
+              38
+            ]
+          ],
+          "false_negatives": 4,
+          "false_positives": 0,
+          "true_negatives": 72,
+          "true_positives": 38
+        }
+      }
+    }
+  }
+}
